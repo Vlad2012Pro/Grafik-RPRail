@@ -1,0 +1,46 @@
+{
+  "name": "grafik-naryadov",
+  "productName": "График нарядов",
+  "version": "2.0.0",
+  "description": "График нарядов RPRail — Version 2.0",
+  "author": "RPRail Grafik",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "ru.tdtunion.grafik",
+    "productName": "График нарядов",
+    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "splash/**/*",
+      "build/icon.ico"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "Grafik-${version}-win-x64.${ext}",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "zip", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "График нарядов",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Запуск</title>
+<style>
+  html, body { margin:0; height:100%; overflow:hidden; background:#0b1a10; font-family:"Segoe UI",Roboto,Arial,sans-serif; user-select:none; cursor:default; }
+  .slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0;
+           transform:scale(1); transition:opacity 1s ease, transform 0s linear 1s; }
+  .slide.on { opacity:1; transform:scale(1.09); transition:opacity 1s ease, transform 9s linear; }
+  .shade { position:absolute; inset:0; background:linear-gradient(to top, rgba(4,14,7,.92) 0%, rgba(4,14,7,.6) 20%, rgba(4,14,7,0) 46%); }
+  .msg { position:absolute; left:0; right:0; bottom:30px; text-align:center; color:#fff; font-size:19px; letter-spacing:.4px; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .dots span { display:inline-block; animation:blink 1.4s infinite both; }
+  .dots span:nth-child(2) { animation-delay:.2s; }
+  .dots span:nth-child(3) { animation-delay:.4s; }
+  @keyframes blink { 0%,80%,100% { opacity:.15; } 40% { opacity:1; } }
+  .bar { position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.14); overflow:hidden; }
+  .bar i { position:absolute; top:0; bottom:0; width:34%; background:linear-gradient(90deg,#15803d,#65a30d,#a3e635); animation:run 1.5s ease-in-out infinite; }
+  @keyframes run { 0% { left:-34%; } 100% { left:100%; } }
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<div class="shade"></div>
+<div class="msg">Идёт запуск, ожидайте<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
+<div class="bar"><i></i></div>
+<script>
+  var COUNT = 8, INTERVAL = 1800;   // 8 картин в img/1.jpg … img/8.jpg, смена каждые 1,8 с
+  var box = document.getElementById("slides"), slides = [], loaded = 0, cur = -1, started = false;
+  for (var i = 1; i <= COUNT; i++) {
+    var d = document.createElement("div");
+    d.className = "slide";
+    d.style.backgroundImage = "url(img/" + i + ".jpg)";
+    box.appendChild(d); slides.push(d);
+  }
+  function show(n) {
+    if (cur >= 0) slides[cur].classList.remove("on");
+    cur = n % COUNT;
+    slides[cur].classList.add("on");
+  }
+  function begin() {
+    if (started) return; started = true;
+    show(Math.floor(Math.random() * COUNT));      // каждый запуск начинается с другого пейзажа
+    setInterval(function(){ show(cur + 1); }, INTERVAL);
+  }
+  // ждём загрузки первой картины (локальный файл — мгновенно), но не дольше 700 мс
+  var first = new Image(); first.onload = first.onerror = begin; first.src = "img/1.jpg";
+  setTimeout(begin, 700);
+</script>
+</body>
+</html>
